@@ -1,0 +1,53 @@
+services:
+  grafana:
+    image: grafana/grafana-oss:latest
+    container_name: grafana
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin123!
+      - GF_INSTALL_PLUGINS=grafana-image-renderer
+      - GF_RENDERING_SERVER_URL=http://renderer:8081/render
+      - GF_RENDERING_CALLBACK_URL=http://grafana:3000/
+      - GF_SERVER_ROOT_URL=%(protocol)s://%(domain)s:%(http_port)s/
+    volumes:
+      - grafana-data:/var/lib/grafana
+    depends_on:
+      - renderer
+    networks:
+      - grafana_net
+
+  renderer:
+    image: grafana/grafana-image-renderer:latest
+    container_name: grafana-image-renderer
+    restart: unless-stopped
+    environment:
+      - ENABLE_METRICS=true
+    expose:
+      - "8081"
+    networks:
+      - grafana_net
+
+  grafana-reporter:
+    image: izakmarais/grafana-reporter:latest
+    container_name: grafana-reporter
+    restart: unless-stopped
+    ports:
+      - "8686:8686"
+    environment:
+      - REPORTER_LOG_LEVEL=info
+      - REPORTER_TIMEOUT=120s
+    depends_on:
+      - grafana
+    command: ["-ip","grafana:3000","-grid-layout","-ssl-check=false"]
+    networks:
+      - grafana_net
+
+volumes:
+  grafana-data:
+
+networks:
+  grafana_net:
+    name: grafana_net
