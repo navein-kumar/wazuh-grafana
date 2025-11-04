@@ -1,6 +1,6 @@
 ```
 1# connect opensearch connector and create dashboard 
-2# create service account get api key and run below cmd download pdf report
+2# create service account get api key, dashboar id and run below cmd download pdf report
 ```
 
 ```
