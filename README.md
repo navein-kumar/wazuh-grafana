@@ -1,6 +1,7 @@
 ```
 1# connect opensearch connector and create dashboard 
 2# create service account get api key, dashboar id and run below cmd download pdf report
+3# Report link config: http://ipadress:8686/api/v5/report/adblq4x?apitoken=glsa_7LWa80qdRyhDrkqSFbE4QTKwt1BXEI5v_c25dd4e6
 ```
 
 ```
